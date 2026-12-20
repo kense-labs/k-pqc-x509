@@ -1,0 +1,8 @@
+{
+  "scope": "后量子复合 X.509 证书 SPKI 解析器：严格 ASN.1 DER TLV 最小长度编码校验、NIST 2.16.840.1.101.3.4.* ML-DSA/ML-KEM OID 识别与公钥长度匹配。",
+  "domain": "算法 OID (ML-DSA-44/65/87, ML-KEM-512/768/1024, 未知OID) x DER 完整性 (0=合法/1=非最小长度/2=尾随垃圾/3=BitString错) 共 28 组状态。",
+  "mutant": [
+    "    if outer_end != der.len {",
+    "    if outer_end > der.len {"
+  ]
+}
