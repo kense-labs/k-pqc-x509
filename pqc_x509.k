@@ -1,7 +1,7 @@
 namespace pqc_x509;
 
 import std;
-import .internal.core;
+import .internal.pqc_x509_core;
 
 struct SpkiParseResult {
     ok:              bool = false,
@@ -46,7 +46,7 @@ fn build_spki_der(branch: u8, leaf: u8, key_sample_len: i64) -> u8[>..] {
 
 // Parse DER SubjectPublicKeyInfo for NIST ML-DSA / ML-KEM composite certificates
 fn parse_composite(der: const u8[:]) -> SpkiParseResult {
-    let outer = core::parse_tlv(der, 0);
+    let outer = pqc_x509_core::parse_tlv(der, 0);
     if !outer.ok || outer.tag != 0x30 {
         return SpkiParseResult { ok: false, rc: 1, .. };
     }
@@ -54,19 +54,19 @@ fn parse_composite(der: const u8[:]) -> SpkiParseResult {
     if outer_end != der.len {
         return SpkiParseResult { ok: false, rc: 1, .. };
     }
-    let alg_seq = core::parse_tlv(der, outer.val_off);
+    let alg_seq = pqc_x509_core::parse_tlv(der, outer.val_off);
     if !alg_seq.ok || alg_seq.tag != 0x30 {
         return SpkiParseResult { ok: false, rc: 2, .. };
     }
-    let oid_tlv = core::parse_tlv(der, alg_seq.val_off);
+    let oid_tlv = pqc_x509_core::parse_tlv(der, alg_seq.val_off);
     if !oid_tlv.ok || oid_tlv.tag != 0x06 || oid_tlv.next_off != alg_seq.next_off {
         return SpkiParseResult { ok: false, rc: 2, .. };
     }
-    let alg = core::identify_nist_pqc_oid(der, oid_tlv.val_off, oid_tlv.val_len);
+    let alg = pqc_x509_core::identify_nist_pqc_oid(der, oid_tlv.val_off, oid_tlv.val_len);
     if alg == 0 {
         return SpkiParseResult { ok: false, rc: 3, .. };
     }
-    let bs = core::parse_tlv(der, alg_seq.next_off);
+    let bs = pqc_x509_core::parse_tlv(der, alg_seq.next_off);
     if !bs.ok || bs.tag != 0x03 || bs.val_len < 2 || der[bs.val_off] != 0x00 || bs.next_off != outer_end {
         return SpkiParseResult { ok: false, rc: 4, alg_code: alg, .. };
     }
@@ -75,7 +75,7 @@ fn parse_composite(der: const u8[:]) -> SpkiParseResult {
         rc:              0,
         alg_code:        alg,
         is_kem:          alg >= 4,
-        expected_pk_len: core::expected_pk_bytes(alg),
+        expected_pk_len: pqc_x509_core::expected_pk_bytes(alg),
         key_bytes_len:   bs.val_len - 1,
     };
 }

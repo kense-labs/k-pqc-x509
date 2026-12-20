@@ -1,4 +1,4 @@
-namespace core;
+namespace pqc_x509_core;
 
 import std;
 
