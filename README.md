@@ -1,6 +1,6 @@
 # k-pqc-x509
 
-K2011 · 后量子复合证书 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K2011 · 后量子复合证书 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 后量子复合 X.509 证书 SPKI 解析器：严格 ASN.1 DER TLV 最小长度编码校验、NIST 2.16.840.1.101.3.4.* ML-DSA/ML-KEM OID 识别与公钥长度匹配。
 
@@ -11,7 +11,7 @@ K2011 · 后量子复合证书 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pqc_x509;`：
 
 ```sh
-k add kense-labs/k-pqc-x509 --version "^0.1.0"
+k add kense-labs/k-pqc-x509 --version "^0.1.1"
 k lock
 k audit
 ```
