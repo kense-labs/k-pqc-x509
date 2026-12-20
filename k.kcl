@@ -1,6 +1,6 @@
 package {
     name = "pqc_x509"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K2011 K 后量子复合证书 (数据格式与安全 / 后量子密码)"

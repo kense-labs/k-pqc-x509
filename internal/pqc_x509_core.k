@@ -28,7 +28,7 @@ fn parse_tlv(buf: const u8[:], off: i64) -> Tlv {
     }
     var vlen: i64 = 0;
     for i in 0..nbytes {
-        vlen = (vlen << 8) | (buf[off + 2 + i] as i64);
+        vlen = (vlen << 8) | (buf[off + 2 + i]);
     }
     // Enforce minimal DER length encoding
     if vlen < 128 || (nbytes == 2 && vlen < 256) {
@@ -64,11 +64,12 @@ fn identify_nist_pqc_oid(buf: const u8[:], off: i64, len: i64) -> i64 {
 }
 
 fn expected_pk_bytes(alg_code: i64) -> i64 {
-    if alg_code == 1 { return 1312; }
-    if alg_code == 2 { return 1952; }
-    if alg_code == 3 { return 2592; }
-    if alg_code == 4 { return 800; }
-    if alg_code == 5 { return 1184; }
-    if alg_code == 6 { return 1568; }
-    return 0;
+    var n: i64 = 0;
+    if alg_code == 1 { n = 1312; }
+    else if alg_code == 2 { n = 1952; }
+    else if alg_code == 3 { n = 2592; }
+    else if alg_code == 4 { n = 800; }
+    else if alg_code == 5 { n = 1184; }
+    else if alg_code == 6 { n = 1568; }
+    return n;
 }
