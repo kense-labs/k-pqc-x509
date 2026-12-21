@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `cb6dce69504b3d730fd90df8e160b4b0f9f7b62a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `0d876212662cca33d8af6c275aca6d9e85b0b5f1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为后量子复合 X.509 证书 SPKI 解析器：严格 ASN.1 DER TLV 最小长度编码校验、NIST 2.16.840.1.101.3.4.* ML-DSA/ML-KEM OID 识别与公钥长度匹配。
 - [独立判据及枚举](model.k) 生成 28 个观察值，期望为真的有 6 个，为假的有 22 个。
 - 输入边界为算法 OID (ML-DSA-44/65/87, ML-KEM-512/768/1024, 未知OID) x DER 完整性 (0=合法/1=非最小长度/2=尾随垃圾/3=BitString错) 共 28 组状态。
