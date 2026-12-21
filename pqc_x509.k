@@ -22,11 +22,11 @@ fn x509_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Build a canonical DER SPKI: SEQUENCE { SEQUENCE { OID(9B) }, BIT STRING (0x00 || key_sample) }
-fn build_spki_der(branch: u8, leaf: u8, key_sample_len: i64) -> u8[>..] {
+inline fn build_spki_der(branch: u8, leaf: u8, key_sample_len: i64) -> u8[>..] {
     var out: u8[>..] = [];
     // Inner AlgId = 30 0B 06 09 60 86 48 01 65 03 04 <branch> <leaf> (13 bytes)
     // BitString = 03 <key_sample_len+1> 00 <key bytes> (3 + key_sample_len bytes)
-    let total_inner = 13 + 3 + key_sample_len;
+    let total_inner = 16 + key_sample_len;
     out.push(0x30);
     out.push(total_inner as! u8);
     // AlgorithmIdentifier SEQUENCE
@@ -45,7 +45,7 @@ fn build_spki_der(branch: u8, leaf: u8, key_sample_len: i64) -> u8[>..] {
 }
 
 // Parse DER SubjectPublicKeyInfo for NIST ML-DSA / ML-KEM composite certificates
-fn parse_composite(der: const u8[:]) -> SpkiParseResult {
+inline fn parse_composite(der: const u8[:]) -> SpkiParseResult {
     let outer = pqc_x509_core::parse_tlv(der, 0);
     if !outer.ok || outer.tag != 0x30 {
         return SpkiParseResult { ok: false, rc: 1, .. };
@@ -67,7 +67,7 @@ fn parse_composite(der: const u8[:]) -> SpkiParseResult {
         return SpkiParseResult { ok: false, rc: 3, .. };
     }
     let bs = pqc_x509_core::parse_tlv(der, alg_seq.next_off);
-    if !bs.ok || bs.tag != 0x03 || bs.val_len < 2 || der[bs.val_off] != 0x00 || bs.next_off != outer_end {
+    if !bs.ok || bs.tag != 0x03 || bs.val_len < 2 || bs.val_off < 0 || bs.val_off >= der.len || der[bs.val_off] != 0x00 || bs.next_off != outer_end {
         return SpkiParseResult { ok: false, rc: 4, alg_code: alg, .. };
     }
     return SpkiParseResult {
